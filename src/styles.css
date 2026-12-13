@@ -275,6 +275,12 @@ textarea::placeholder { color: var(--muted-foreground); opacity: .65; }
 .result-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: var(--muted-foreground); font-size: 10px; }
 .result-meta svg { color: var(--primary); }
 .explanation { padding: 24px 0; margin-top: 22px; border-top: 1px solid var(--border); }
+.answer-parts { display: flex; flex-direction: column; gap: 10px; }
+.answer-part { padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.answer-part:last-of-type { border-bottom: 0; padding-bottom: 0; }
+.answer-part h2 { font-size: 28px; letter-spacing: -.5px; line-height: 1.4; margin: 6px 0; }
+.answer-part .explanation { padding: 10px 0 0; margin-top: 8px; border-top: 0; }
+.answer-part .explanation h3 { font-size: 12px; }
 .explanation h3 { font-size: 13px; margin-bottom: 11px; font-weight: 500; }
 .explanation p { color: var(--muted-foreground); line-height: 1.9; font-size: 13px; white-space: pre-wrap; }
 .answer-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

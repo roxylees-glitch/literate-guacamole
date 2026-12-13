@@ -9,7 +9,7 @@ export function captureFrame(video: HTMLVideoElement, guide: HTMLElement): strin
   return drawImage(video, offsetX + (box.left - view.left) / scale, offsetY + (box.top - view.top) / scale, box.width / scale, box.height / scale);
 }
 function drawImage(image: CanvasImageSource, x: number, y: number, width: number, height: number) {
-  const scale = Math.min(1, 1600 / Math.max(width, height));
+  const scale = Math.min(1, 2000 / Math.max(width, height));
   const canvas = document.createElement('canvas');
   canvas.width = Math.max(1, Math.round(width * scale)); canvas.height = Math.max(1, Math.round(height * scale));
   const ctx = canvas.getContext('2d');

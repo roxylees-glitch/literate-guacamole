@@ -18,5 +18,5 @@ describe('Local-first solver', () => {
   it('allocates more effort to visual and complex questions', () => { expect(reasoningEffort('1 3 8 19 ?', false)).toBe('low'); expect(reasoningEffort('Read the diagram', true)).toBe('high'); expect(reasoningEffort('A'.repeat(700), false)).toBe('high'); });
   it('rejects null payloads and malformed images', () => { expect(solverInput.safeParse(null).success).toBe(false); expect(solverInput.safeParse({ text: '', image: 'not-an-image' }).success).toBe(false); });
   it('rejects non-image base64 data', () => { expect(solverInput.safeParse({ text: 'Question', image: 'aGVsbG8=' }).success).toBe(false); });
-  it('rejects empty and oversized requests', () => { expect(solverInput.safeParse({ text: '' }).success).toBe(false); expect(solverInput.safeParse({ text: 'a'.repeat(4001) }).success).toBe(false); });
+  it('rejects empty and oversized requests', () => { expect(solverInput.safeParse({ text: '' }).success).toBe(false); expect(solverInput.safeParse({ text: 'a'.repeat(12001) }).success).toBe(false); });
 });

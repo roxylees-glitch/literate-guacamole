@@ -20,7 +20,7 @@ export async function solveQuestion(data: SolverInput): Promise<SolverResponse> 
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({
-        model: 'claude-sonnet-5-5', max_tokens: 4000,
+        model: 'claude-sonnet-5-5', max_tokens: 8000,
         output_config: { effort: reasoningEffort(data.text, !!data.image) },
         system: SYSTEM_PROMPT,
         messages: [{ role: 'user', content }],

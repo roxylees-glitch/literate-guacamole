@@ -20,7 +20,7 @@ export async function solveQuestion(data: SolverInput): Promise<SolverResponse> 
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({
-        model: 'claude-sonnet-5-5', max_tokens: 600,
+        model: 'claude-sonnet-5-5', max_tokens: 4000,
         output_config: { effort: reasoningEffort(data.text, !!data.image) },
         system: SYSTEM_PROMPT,
         messages: [{ role: 'user', content }],
@@ -34,7 +34,8 @@ export async function solveQuestion(data: SolverInput): Promise<SolverResponse> 
     const message = (await response.json()) as { content?: { type: string; text?: string }[]; stop_reason?: string | null };
     const output = (message.content ?? []).filter((b) => b.type === 'text').map((b) => b.text ?? '').join('');
     const stopReason = message.stop_reason;
-    if (!output.trim()) return { result: null, error: 'Claude did not return an answer. Your question is kept so you can try again.' };
+    if (!output.trim()) console.error('Solver returned no text', { stopReason, blocks: (message.content ?? []).map((b) => b.type) });
+    if (!output.trim()) return { result: null, error: stopReason === 'max_tokens' ? 'Claude ran out of room while thinking. Try again, or type the question out.' : 'Claude did not return an answer. Your question is kept so you can try again.' };
     if (stopReason === 'refusal') return { result: null, error: output.trim() };
     const [answer = '', ...lines] = output.trim().split('\n');
     return { result: { answer, explanation: lines.join('\n').trim(), rule: 'Claude Sonnet 5.5', source: 'ai', ...(stopReason === 'max_tokens' ? { warning: 'The explanation reached its length limit and may be incomplete.' } : {}) }, error: '' };

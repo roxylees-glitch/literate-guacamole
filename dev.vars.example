@@ -1,4 +1,0 @@
-# Copy to .dev.vars for local testing. Never commit the real file.
-SITE_PASSWORD=choose-a-shared-passcode
-SESSION_SECRET=paste-a-long-random-string-here
-ANTHROPIC_API_KEY=sk-ant-...
